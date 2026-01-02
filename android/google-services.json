@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "9340505745",
+    "project_id": "rental-c8e45",
+    "storage_bucket": "rental-c8e45.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:9340505745:android:3e7951a748e39443e9b930",
+        "android_client_info": {
+          "package_name": "com.example.rentalapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "9340505745-pi5qnarqhu6h5aoe6vrp0ogmu1mcb40j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaFnabGjdQzeSrTDy6ULhSW_Lqhwip-Cg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "9340505745-pi5qnarqhu6h5aoe6vrp0ogmu1mcb40j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

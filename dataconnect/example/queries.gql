@@ -1,0 +1,33 @@
+mutation CreateApartment @auth(level: USER) {
+  apartment_insert(data: {
+    landlordId_expr: "auth.uid",
+    address: "123 Main St",
+    bathrooms: 2,
+    bedrooms: 3,
+    price: 1500.00,
+    title: "Cozy Apartment"
+  })
+}
+
+query ListApartments @auth(level: PUBLIC) {
+  apartments {
+    id
+    title
+    address
+    price
+  }
+}
+
+mutation UpdateReview($id: UUID!, $comment: String) @auth(level: USER) {
+  review_update(key: {id: $id}, data: {
+    comment: $comment
+  })
+}
+
+query GetMyApartments @auth(level: USER) {
+  apartments(where: {landlordId_expr: "auth.uid"}) {
+    id
+    title
+    address
+  }
+}

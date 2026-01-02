@@ -1,0 +1,52 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  photoUrl: String
+  isLandlord: Boolean
+}
+
+type Apartment @table {
+  landlord: User!
+  title: String!
+  address: String!
+  price: Float!
+  bedrooms: Int!
+  bathrooms: Int!
+  createdAt: Timestamp!
+  description: String
+  amenities: [String]
+  imageUrls: [String]
+}
+
+type Booking @table {
+  tenant: User!
+  apartment: Apartment!
+  startDate: Date!
+  endDate: Date!
+  status: String!
+  createdAt: Timestamp!
+  messageToLandlord: String
+}
+
+type Review @table {
+  tenant: User!
+  apartment: Apartment!
+  rating: Int!
+  createdAt: Timestamp!
+  comment: String
+}
+
+type Agreement @table {
+  tenant: User!
+  landlord: User!
+  apartment: Apartment!
+  booking: Booking!
+  startDate: Date!
+  endDate: Date!
+  rentAmount: Float!
+  termsAndConditions: String!
+  createdAt: Timestamp!
+  leaseDocumentUrl: String
+}

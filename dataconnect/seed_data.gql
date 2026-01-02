@@ -1,0 +1,75 @@
+mutation SeedData @auth(level: USER) {
+  user_upsertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "Bob User",
+      email: "bob@example.com",
+      createdAt: "2024-01-01T00:00:00Z",
+      isLandlord: false
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "Alice Landlord",
+      email: "alice@example.com",
+      createdAt: "2024-01-01T00:00:00Z",
+      isLandlord: true
+    }
+  ])
+  apartment_upsertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      landlordId: "550e8400-e29b-41d4-a716-446655440001",
+      address: "123 Main St",
+      bedrooms: 2,
+      bathrooms: 1,
+      price: 1000.00,
+      createdAt: "2024-01-01T00:00:00Z",
+      title: "Cozy Apartment"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      landlordId: "550e8400-e29b-41d4-a716-446655440001",
+      address: "456 Oak Ave",
+      bedrooms: 3,
+      bathrooms: 2,
+      price: 1500.00,
+      createdAt: "2024-01-01T00:00:00Z",
+      title: "Spacious Apartment"
+    }
+  ])
+  booking_upsertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      apartmentId: "650e8400-e29b-41d4-a716-446655440000",
+      tenantId: "550e8400-e29b-41d4-a716-446655440000",
+      startDate: "2024-02-01",
+      endDate: "2024-02-29",
+      createdAt: "2024-01-15T00:00:00Z",
+      status: "active"
+    }
+  ])
+  review_upsertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      apartmentId: "650e8400-e29b-41d4-a716-446655440000",
+      tenantId: "550e8400-e29b-41d4-a716-446655440000",
+      rating: 5,
+      comment: "Great apartment!",
+      createdAt: "2024-02-20T00:00:00Z"
+    }
+  ])
+  agreement_upsertMany(data: [
+    {
+      id: "950e8400-e29b-41d4-a716-446655440000",
+      apartmentId: "650e8400-e29b-41d4-a716-446655440000",
+      bookingId: "750e8400-e29b-41d4-a716-446655440000",
+      landlordId: "550e8400-e29b-41d4-a716-446655440001",
+      tenantId: "550e8400-e29b-41d4-a716-446655440000",
+      startDate: "2024-02-01",
+      endDate: "2024-02-29",
+      rentAmount: 1000.00,
+      termsAndConditions: "Standard lease terms",
+      createdAt: "2024-01-15T00:00:00Z"
+    }
+  ])
+}
